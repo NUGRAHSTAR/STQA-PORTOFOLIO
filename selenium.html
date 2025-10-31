@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pertemuan 03 - Selenium WebDriver — STQA 2025</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header small">
+    <div class="container">
+      <a href="index.html" class="back">← Kembali</a>
+      <h1 class="site-title">Pertemuan 03 - Selenium WebDriver</h1>
+      <p class="site-sub">Automasi UI menggunakan Selenium (contoh Python)</p>
+    </div>
+  </header>
+
+  <main class="container content-card">
+    <article>
+      <!-- Table of contents to demonstrate smooth scrolling -->
+      <nav class="toc">
+        <strong>Daftar isi</strong>
+        <ul>
+          <li><a href="#apa-itu">Apa itu Selenium?</a></li>
+          <li><a href="#langkah">Langkah dasar (Python)</a></li>
+          <li><a href="#contoh">Contoh Skrip</a></li>
+          <li><a href="#tips">Tips Sinkronisasi</a></li>
+          <li><a href="#pageobject">Contoh Page Object</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="apa-itu">Apa itu Selenium?</h2>
+      <p>Selenium WebDriver adalah library untuk mengontrol browser secara otomatis — cocok untuk end-to-end tests.</p>
+
+      <h3 id="langkah">Langkah dasar (Python)</h3>
+      <ol>
+        <li>Instal: pip install selenium</li>
+        <li>Download driver (chromedriver / geckodriver) sesuai versi browser</li>
+        <li>Tulis script: buka halaman, temukan elemen, interaksi, asersi</li>
+      </ol>
+
+      <h3 id="contoh">Contoh Skrip</h3>
+      <pre><code class="lang-py">
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+driver = webdriver.Chrome()
+driver.get("http://localhost:8000")
+
+wait = WebDriverWait(driver, 10)
+weight = wait.until(EC.presence_of_element_located((By.ID, "weight")))
+height = driver.find_element(By.ID, "height")
+calc = driver.find_element(By.ID, "calculate")
+
+weight.send_keys("55")
+height.send_keys("165")
+calc.click()
+
+result = wait.until(EC.visibility_of_element_located((By.ID, "result")))
+assert "20.2" in result.text
+
+driver.quit()
+      </code></pre>
+
+      <h3 id="tips">Tips Sinkronisasi</h3>
+      <ul>
+        <li>Gunakan explicit waits (WebDriverWait + expected_conditions) bukan sleep()</li>
+        <li>Gunakan page object pattern untuk maintainability</li>
+        <li>Jalankan tests headless di CI</li>
+      </ul>
+
+      <h3 id="pageobject">Contoh Page Object (singkat)</h3>
+      <pre><code class="lang-py">
+class BmiPage:
+    def __init__(self, driver):
+        self.driver = driver
+    def open(self, url):
+        self.driver.get(url)
+    def set_weight(self, w): self.driver.find_element(By.ID,"weight").send_keys(str(w))
+    def set_height(self, h): self.driver.find_element(By.ID,"height").send_keys(str(h))
+    def calculate(self): self.driver.find_element(By.ID,"calculate").click()
+    def result_text(self): return self.driver.find_element(By.ID,"result").text
+      </code></pre>
+    </article>
+
+    <footer class="page-actions">
+      <a href="cypress.html" class="btn">Berikutnya: Cypress →</a>
+    </footer>
+  </main>
+
+  <!-- Optional nav cards to help the script compute totals (class "nav-card") -->
+  <aside class="nav-cards">
+    <a class="nav-card" href="pertemuan01.html">Pertemuan 01</a>
+    <a class="nav-card" href="pertemuan02.html">Pertemuan 02</a>
+    <a class="nav-card" href="pertemuan03.html">Pertemuan 03</a>
+    <a class="nav-card" href="pertemuan04.html">Pertemuan 04</a>
+    <a class="nav-card" href="pertemuan05.html">Pertemuan 05</a>
+    <a class="nav-card" href="pertemuan06.html">Pertemuan 06</a>
+    <a class="nav-card" href="pertemuan07.html">Pertemuan 07</a>
+    <a class="nav-card" href="pertemuan08.html">Pertemuan 08</a>
+  </aside>
+</body>
+</html>

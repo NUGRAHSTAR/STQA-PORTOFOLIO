@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pertemuan 07 — Pengantar Selenium WebDriver</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #fdfbfb, #ebedee);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header.site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #a88beb, #f8ceec);
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      color: #fff;
+      flex-wrap: wrap;
+    }
+
+    .back {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: opacity 0.3s ease;
+    }
+
+    .back:hover {
+      opacity: 0.8;
+    }
+
+    .header-text {
+      text-align: right;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .site-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .site-sub {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-top: 0.3rem;
+    }
+
+    main.container {
+      max-width: 1000px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+
+    .content-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .content-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #62249c;
+      border-left: 5px solid #a8c0ff;
+      padding-left: 10px;
+      font-size: 1.2rem;
+    }
+
+    h3 {
+      color: #5a2a9e;
+      margin-top: 1rem;
+    }
+
+    ul, ol {
+      margin-left: 1.2rem;
+    }
+
+    ul li, ol li {
+      margin-bottom: 6px;
+    }
+
+    pre {
+      background: #f9f9ff;
+      padding: 1rem;
+      border-radius: 10px;
+      border-left: 4px solid #a88beb;
+      overflow-x: auto;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    code {
+      font-family: monospace;
+      background: #eee;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f0e6fc;
+      color: #62249c;
+    }
+
+    .status-badge {
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .status-badge.pass {
+      background: #4caf50;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #a88beb, #f8ceec);
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 1.5rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    footer.page-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      gap: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      header.site-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .header-text {
+        text-align: center;
+        margin-top: 0.5rem;
+      }
+
+      footer.page-actions {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html" class="back"></a>
+    <div class="header-text">
+      <h1 class="site-title">Pertemuan 07 — Pengantar Selenium WebDriver</h1>
+      <p class="site-sub">Otomatisasi pengujian antarmuka web menggunakan Selenium</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="content-card">
+      <h2>1. Apa itu Selenium dan Selenium WebDriver?</h2>
+      <p><strong>Selenium</strong> adalah framework open-source untuk otomatisasi pengujian web. Selenium memungkinkan pengujian UI secara otomatis di browser seperti Chrome, Firefox, dan Edge.</p>
+      <p><strong>Selenium WebDriver</strong> adalah komponen utama untuk mengendalikan browser secara langsung melalui API. Dengan WebDriver, kita dapat membuka halaman web, mengisi form, menekan tombol, dan memverifikasi hasil secara otomatis.</p>
+    </section>
+
+    <section class="content-card">
+      <h2>2. Kenapa Harus Selenium?</h2>
+      <ul>
+        <li><strong>Gratis & open-source:</strong> Mendukung Python, Java, C#, JavaScript.</li>
+        <li><strong>Multi-browser:</strong> Chrome, Firefox, Safari, Edge.</li>
+        <li><strong>Cross-platform:</strong> Windows, macOS, Linux.</li>
+        <li><strong>Mendukung otomatisasi kompleks:</strong> Login, navigasi halaman, form, interaksi dinamis.</li>
+        <li><strong>Integrasi mudah:</strong> Bisa digabungkan dengan Pytest, JUnit, CI/CD pipeline.</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>3. Instalasi Selenium dengan Python</h2>
+      <ol>
+        <li>Pastikan Python terinstal (<code>python --version</code>).</li>
+        <li>Instal Selenium: <pre><code>pip install selenium</code></pre></li>
+        <li>Unduh WebDriver sesuai browser, misal <a href="https://chromedriver.chromium.org/" target="_blank">ChromeDriver</a>.</li>
+        <li>Tempatkan file driver di folder proyek.</li>
+      </ol>
+    </section>
+
+    <section class="content-card">
+      <h2>4. Membuka Browser dengan Selenium</h2>
+      <pre><code class="language-python">
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+driver = webdriver.Chrome()
+driver.get("https://www.google.com")
+print(driver.title)
+driver.quit()
+      </code></pre>
+    </section>
+
+    <section class="content-card">
+      <h2>5. Cara Berinteraksi dengan Elemen Halaman HTML</h2>
+      <p>Selenium WebDriver dapat menemukan dan berinteraksi dengan elemen HTML menggunakan <code>id</code>, <code>name</code>, <code>class</code>, <code>tag</code>, atau <code>xpath</code>.</p>
+
+      <table>
+        <thead>
+          <tr><th>Metode</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>find_element(By.ID, "username")</code></td><td>Mencari elemen berdasarkan ID.</td></tr>
+          <tr><td><code>find_element(By.NAME, "password")</code></td><td>Mencari elemen berdasarkan name.</td></tr>
+          <tr><td><code>find_element(By.CLASS_NAME, "login-button")</code></td><td>Mencari elemen berdasarkan class CSS.</td></tr>
+          <tr><td><code>find_element(By.XPATH, "//button[text()='Login']")</code></td><td>Mencari elemen berdasarkan XPath.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="content-card">
+      <h2>6. Contoh Interaksi Live Coding</h2>
+      <pre><code class="language-python">
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+import time
+
+driver = webdriver.Chrome()
+driver.get("https://www.saucedemo.com/")
+time.sleep(2)
+driver.find_element(By.ID, "user-name").send_keys("standard_user")
+driver.find_element(By.ID, "password").send_keys("secret_sauce")
+driver.find_element(By.ID, "login-button").click()
+assert "inventory" in driver.current_url
+driver.quit()
+      </code></pre>
+    </section>
+
+    <section class="content-card">
+      <h2>7. Test Scenario & Test Case — SauceDemo</h2>
+
+      <h3>Test Scenario</h3>
+      <ul>
+        <li><strong>Scenario:</strong> Pengguna berhasil login dengan kredensial valid.</li>
+        <li><strong>Precondition:</strong> Browser dan halaman login terbuka.</li>
+        <li><strong>Expected Result:</strong> Pengguna diarahkan ke halaman produk.</li>
+      </ul>
+
+      <h3>Test Case</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Test Case ID</th>
+            <th>Langkah Uji</th>
+            <th>Data Uji</th>
+            <th>Hasil yang Diharapkan</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>TC-LOGIN-001</td>
+            <td>Buka halaman <a href="https://www.saucedemo.com/" target="_blank">SauceDemo</a></td>
+            <td>-</td>
+            <td>Halaman login tampil</td>
+            <td><span class="status-badge pass">Passed</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>TC-LOGIN-002</td>
+            <td>Masukkan username <code>standard_user</code> & password <code>secret_sauce</code></td>
+            <td>Valid</td>
+            <td>Login berhasil, halaman inventory muncul</td>
+            <td><span class="status-badge pass">Passed</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>TC-LOGIN-003</td>
+            <td>Masukkan username salah & password benar</td>
+            <td>Tidak valid</td>
+            <td>Pesan error muncul: "Epic sadface: Username and password do not match."</td>
+            <td><span class="status-badge pass">Passed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="content-card">
+      <h2>8. Kesimpulan</h2>
+      <p>Selenium WebDriver merupakan alat kuat untuk otomatisasi pengujian web. Menggabungkannya dengan framework seperti <strong>Pytest</strong> memungkinkan pengujian berulang, cepat, dan andal. Contoh login otomatis di <a href="https://www.saucedemo.com/" target="_blank">SauceDemo</a> menunjukkan praktik yang mudah dipahami.</p>
+
+      <footer class="page-actions">
+        <a href="pertemuan-06.html" class="btn">Kembali</a>
+        <a href="pertemuan-08.html" class="btn">Pertemuan Selanjutnya</a>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
+

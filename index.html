@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>STQA 2025 — Daftar Materi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #fdfbfb, #ebedee);
+      color: #333;
+    }
+
+    header.site-header {
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      color: #333;
+      text-align: center;
+      padding: 2rem 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-bottom: 2px solid #fff;
+    }
+
+    .site-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    main.container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    .hero h2 {
+      font-size: 1.6rem;
+      color: #5f5f5f;
+    }
+
+    .hero .lead {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    .quick-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.7rem 1.2rem;
+      background: #a8c0ff;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #b5a8ff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #a8c0ff;
+      color: #5f5f5f;
+    }
+
+    .btn-outline:hover {
+      background: #a8c0ff;
+      color: #fff;
+    }
+
+    .pertemuan-grid h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      color: #555;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+
+    .pertemuan-card {
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      color: #fff;
+      text-decoration: none;
+      padding: 1.5rem;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pertemuan-card:nth-child(2n) {
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    }
+
+    .pertemuan-card:nth-child(3n) {
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    }
+
+    .pertemuan-card:nth-child(4n) {
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    }
+
+    .pertemuan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .pertemuan-card strong {
+      font-size: 1.1rem;
+    }
+
+    .pertemuan-card span {
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+      opacity: 0.9;
+    }
+
+    footer.site-footer {
+      text-align: center;
+      padding: 1rem 0;
+      color: #777;
+      font-size: 0.9rem;
+      border-top: 1px solid #ddd;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="home">
+  <header class="site-header">
+    <h1 class="site-title">PORTOFOLIO RANGKUMAN STQA</h1>
+  </header>
+
+  <main class="container">
+    <section class="card hero">
+      <h2>Selamat Datang</h2>
+      <p class="lead">
+        Halo! Portofolio ini berisi kumpulan rangkuman materi <strong>Software Testing and Quality Assurance</strong> selama perkuliahan pertemuan 1 hingga 8.
+      </p>
+      
+    </section>
+
+    <section class="card pertemuan-grid">
+      <h3>Daftar Pertemuan</h3>
+      <div class="grid">
+        <a class="pertemuan-card" href="pertemuan-01.html"><strong>Pertemuan-01</strong><span>Strategi Testing</span></a>
+        <a class="pertemuan-card" href="pertemuan-02.html"><strong>Pertemuan-02</strong><span>Heuristic & UX</span></a>
+        <a class="pertemuan-card" href="pertemuan-03.html"><strong>Pertemuan-03</strong><span>IEEE 829 & Jadwal</span></a>
+        <a class="pertemuan-card" href="pertemuan-04.html"><strong>Pertemuan-04</strong><span>Test Scenario</span></a>
+        <a class="pertemuan-card" href="pertemuan-05.html"><strong>Pertemuan-05</strong><span>Unit Testing</span></a>
+        <a class="pertemuan-card" href="pertemuan-06.html"><strong>Pertemuan-06</strong><span>Tools & Features</span></a>
+        <a class="pertemuan-card" href="pertemuan-07.html"><strong>Pertemuan-07</strong><span>Selenium</span></a>
+        <a class="pertemuan-card" href="pertemuan-08.html"><strong>Pertemuan-08</strong><span>Cypress</span></a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Made by Nurul Anugrah</p>
+    </footer>
+  </main>
+</body>
+</html>
+

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pertemuan 04 — Jenis Testing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #fdfbfb, #ebedee);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header.site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #a88beb, #f8ceec);
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      color: #fff;
+    }
+
+    .back {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: opacity 0.3s ease;
+    }
+
+    .back:hover {
+      opacity: 0.8;
+    }
+
+    .header-text {
+      text-align: right;
+    }
+
+    .site-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .site-sub {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-top: 0.3rem;
+    }
+
+    main.container {
+      max-width: 1000px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+
+    .content-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .content-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    .content-card:nth-child(2n) {
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      color: #222;
+    }
+
+    h2 {
+      color: #62249c;
+      border-left: 5px solid #a8c0ff;
+      padding-left: 10px;
+      font-size: 1.2rem;
+    }
+
+    h3 {
+      color: #5a2a9e;
+      margin-top: 1rem;
+    }
+
+    ul, ol {
+      margin-left: 1.2rem;
+    }
+
+    ul li, ol li {
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #a8c0ff, #c2e9fb);
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 1rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    footer.page-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 3rem;
+    }
+
+    footer.site-footer {
+      text-align: center;
+      margin: 3rem 0 1.5rem;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      header.site-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+      }
+
+      .header-text {
+        text-align: center;
+      }
+
+      footer.page-actions {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html"></a>
+    <div class="header-text">
+      <h1 class="site-title">Pertemuan 04 — Jenis Testing</h1>
+      <p class="site-sub">Mengenal berbagai tipe pengujian perangkat lunak</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="content-card">
+      <h2>1. Pengantar Jenis Testing</h2>
+      <p>
+        Dalam proses pengujian perangkat lunak, terdapat berbagai jenis testing yang digunakan sesuai tujuan dan tahap pengembangannya.
+        Setiap jenis pengujian memiliki fokus yang berbeda, mulai dari mengecek fungsi dasar sistem hingga menguji kinerja dan keamanannya.
+      </p>
+    </section>
+
+    <section class="content-card">
+      <h2>2. Unit Testing</h2>
+      <p>
+        <strong>Unit Testing</strong> merupakan pengujian pada unit terkecil dari program, seperti fungsi atau modul.
+        Tujuannya adalah memastikan bahwa setiap bagian kode berfungsi dengan benar secara mandiri sebelum digabungkan ke sistem yang lebih besar.
+      </p>
+      <ul>
+        <li>Dilakukan oleh pengembang.</li>
+        <li>Menggunakan framework seperti JUnit atau NUnit.</li>
+        <li>Membantu menemukan bug sedini mungkin.</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>3. Integration Testing</h2>
+      <p>
+        <strong>Integration Testing</strong> dilakukan setelah unit-unit program berhasil diuji secara terpisah.
+        Tujuannya adalah memastikan interaksi antar modul berjalan dengan baik tanpa konflik data atau logika.
+      </p>
+      <ul>
+        <li>Dapat dilakukan dengan pendekatan Top-Down, Bottom-Up, atau Sandwich.</li>
+        <li>Menemukan kesalahan komunikasi antar modul.</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>4. System Testing</h2>
+      <p>
+        <strong>System Testing</strong> menguji keseluruhan sistem perangkat lunak untuk memastikan bahwa semua komponen bekerja bersama sesuai dengan spesifikasi kebutuhan.
+      </p>
+      <ul>
+        <li>Dilakukan oleh tim QA (Quality Assurance).</li>
+        <li>Meliputi pengujian performa, keamanan, dan kompatibilitas.</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>5. Acceptance Testing</h2>
+      <p>
+        <strong>Acceptance Testing</strong> merupakan tahap akhir sebelum perangkat lunak diserahkan ke pengguna.
+        Tujuannya adalah untuk memastikan bahwa sistem telah memenuhi kebutuhan dan ekspektasi pengguna akhir.
+      </p>
+      <ul>
+        <li>Biasanya dilakukan oleh klien atau pengguna.</li>
+        <li>Menjadi dasar penerimaan proyek.</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>6. Kesimpulan</h2>
+      <p>
+        Setiap jenis pengujian memiliki peran penting dalam menjamin kualitas perangkat lunak.
+        Dengan memahami dan menerapkan jenis-jenis testing secara tepat, pengembang dapat mengurangi risiko kesalahan, meningkatkan keandalan sistem, dan memberikan pengalaman terbaik bagi pengguna.
+      </p>
+
+      <footer class="page-actions">
+        <a href="pertemuan-03.html" class="btn">Kembali</a>
+        <a href="pertemuan-05.html" class="btn">Pertemuan Selanjutnya</a>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made by Nurul Anugrah</p>
+  </footer>
+</body>
+</html>
+

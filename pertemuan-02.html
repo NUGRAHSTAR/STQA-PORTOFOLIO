@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pertemuan 02 — UI/UX Testing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #fdfbfb, #ebedee);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header.site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #a88beb, #f8ceec);
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      color: #fff;
+    }
+
+    .back {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: opacity 0.3s ease;
+    }
+
+    .back:hover {
+      opacity: 0.8;
+    }
+
+    .header-text {
+      text-align: right;
+    }
+
+    .site-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .site-sub {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-top: 0.3rem;
+    }
+
+    main.container {
+      max-width: 1000px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+
+    .content-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .content-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    /* Gradasi untuk kartu genap */
+    .content-card:nth-child(2n) {
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      color: #222;
+    }
+
+    h2 {
+      color: #62249c;
+      border-left: 5px solid #a8c0ff;
+      padding-left: 10px;
+      font-size: 1.2rem;
+    }
+
+    h3 {
+      color: #5a2a9e;
+      margin-top: 1rem;
+    }
+
+    ul, ol {
+      margin-left: 1.2rem;
+    }
+
+    ul li, ol li {
+      margin-bottom: 6px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 1rem;
+      border: 1px solid #ddd;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #62249c;
+      color: white;
+    }
+
+    caption {
+      caption-side: top;
+      font-weight: bold;
+      margin-bottom: .5rem;
+      text-align: left;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #a8c0ff, #c2e9fb);
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 1rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    footer.page-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+    }
+
+    footer.site-footer {
+      text-align: center;
+      margin: 3rem 0 1.5rem;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      header.site-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+      }
+
+      .header-text {
+        text-align: center;
+      }
+
+      footer.page-actions {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html" class="back"></a>
+    <div class="header-text">
+      <h1 class="site-title">Pertemuan 02 — UI/UX Testing</h1>
+      <p class="site-sub">Menilai antarmuka dan pengalaman pengguna untuk meningkatkan kualitas interaksi</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="content-card">
+      <h2>1. Definisi dan Perbedaan UI & UX Testing</h2>
+      <p><strong>UI Testing</strong> berfokus pada aspek visual seperti warna, tata letak, ikon, dan tombol. Tujuannya adalah memastikan tampilan konsisten, responsif, serta mudah digunakan.</p>
+      <p><strong>UX Testing</strong> mengevaluasi pengalaman pengguna secara keseluruhan — seberapa mudah, nyaman, dan efektif pengguna mencapai tujuannya.</p>
+
+      <table>
+        <caption>Perbandingan UI dan UX Testing</caption>
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>UI Testing</th>
+            <th>UX Testing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fokus</td>
+            <td>Tampilan visual</td>
+            <td>Pengalaman pengguna</td>
+          </tr>
+          <tr>
+            <td>Tujuan</td>
+            <td>Menjamin elemen UI berfungsi baik</td>
+            <td>Menilai kemudahan dan kepuasan</td>
+          </tr>
+          <tr>
+            <td>Contoh</td>
+            <td>Uji tampilan tombol dan warna</td>
+            <td>Uji alur login hingga checkout</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="content-card">
+      <h2>2. Fokus Utama UI Testing</h2>
+      <ul>
+        <li><strong>Konsistensi Visual:</strong> Warna, ikon, dan font seragam di seluruh halaman.</li>
+        <li><strong>Responsivitas:</strong> Tampilan tetap proporsional di berbagai ukuran layar.</li>
+        <li><strong>Kompatibilitas:</strong> Elemen UI berfungsi dengan baik di semua browser dan sistem operasi.</li>
+      </ul>
+      <p>Contohnya, tombol “Kirim” diuji di berbagai browser agar tampilannya seragam dan fungsinya berjalan lancar.</p>
+    </section>
+
+    <section class="content-card">
+      <h2>3. Fokus Utama UX Testing</h2>
+      <ul>
+        <li><strong>Alur Kerja:</strong> Pengguna dapat menyelesaikan tugas dengan langkah yang efisien.</li>
+        <li><strong>Kegunaan:</strong> Aplikasi mudah dipahami tanpa panduan tambahan.</li>
+        <li><strong>Aksesibilitas:</strong> Sistem dapat digunakan oleh semua orang, termasuk penyandang disabilitas.</li>
+      </ul>
+      <p>Contohnya, saat pengguna mencoba mendaftar akun, diuji apakah langkah-langkahnya mudah diikuti tanpa kebingungan.</p>
+    </section>
+
+    <section class="content-card">
+      <h2>4. Metode dan Tools UI/UX Testing</h2>
+      <ul>
+        <li><strong>Manual Testing:</strong> Penguji menilai langsung tampilan dan interaksi antarmuka.</li>
+        <li><strong>A/B Testing:</strong> Membandingkan dua versi desain untuk menentukan mana yang lebih efektif.</li>
+        <li><strong>Heatmaps:</strong> Menggunakan alat seperti <em>Hotjar</em> untuk memantau area yang paling sering diklik pengguna.</li>
+      </ul>
+      <p>Misalnya, dua halaman checkout diuji pada kelompok pengguna berbeda untuk menentukan versi paling efisien.</p>
+    </section>
+
+    <section class="content-card">
+      <h2>5. Heuristic Evaluation (Evaluasi Heuristik)</h2>
+      <p>Metode cepat untuk menilai antarmuka berdasarkan 10 prinsip usability dari <strong>Jakob Nielsen</strong> tanpa melibatkan pengguna langsung.</p>
+      <ol>
+        <li>Visibility of System Status</li>
+        <li>Match Between System and Real World</li>
+        <li>User Control and Freedom</li>
+        <li>Consistency and Standards</li>
+        <li>Error Prevention</li>
+        <li>Recognition Rather Than Recall</li>
+        <li>Flexibility and Efficiency of Use</li>
+        <li>Aesthetic and Minimalist Design</li>
+        <li>Help Users Recognize, Diagnose, and Recover from Errors</li>
+        <li>Help and Documentation</li>
+      </ol>
+    </section>
+
+    <section class="content-card">
+      <h2>6. Kesimpulan</h2>
+      <p>
+        Pengujian UI/UX memastikan aplikasi tidak hanya berfungsi dengan baik, tetapi juga memberikan pengalaman yang menyenangkan dan efisien.
+        UI menekankan aspek visual dan konsistensi tampilan, sedangkan UX berfokus pada alur dan kenyamanan pengguna.
+        Dengan metode seperti A/B Testing dan Evaluasi Heuristik, kualitas interaksi pengguna dapat terus ditingkatkan.
+      </p>
+      <footer class="page-actions">
+        <a href="pertemuan-01.html" class="btn">Kembali</a>
+        <a href="pertemuan-03.html" class="btn">Pertemuan Selanjutnya</a>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made by Nurul Anugrah</p>
+  </footer>
+</body>
+</html>
+

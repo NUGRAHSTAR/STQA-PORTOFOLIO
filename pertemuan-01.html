@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pertemuan 01 — Strategi Testing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #fdfbfb, #ebedee);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header.site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+
+    .back {
+      text-decoration: none;
+      color: #555;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .back:hover {
+      color: #333;
+    }
+
+    .header-text {
+      text-align: right;
+    }
+
+    .site-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .site-sub {
+      font-size: 1rem;
+      color: #555;
+      margin-top: 0.3rem;
+    }
+
+    main.container {
+      max-width: 1000px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+
+    .content-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .content-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #555;
+      border-left: 5px solid #a8c0ff;
+      padding-left: 10px;
+      font-size: 1.2rem;
+    }
+
+    h3 {
+      color: #666;
+      margin-top: 1rem;
+    }
+
+    ul, ol {
+      margin-left: 1.2rem;
+    }
+
+    ul li, ol li {
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #a8c0ff, #c2e9fb);
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 1rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    footer.site-footer {
+      text-align: center;
+      margin: 3rem 0 1.5rem;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      header.site-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+      }
+      .header-text {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html" class="back">Kembali</a>
+    <div class="header-text">
+      <h1 class="site-title">Pertemuan 01 — Strategi Testing</h1>
+      <p class="site-sub">Pendekatan sistematis untuk menjamin kualitas perangkat lunak</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="content-card">
+      <h2>1. Pengertian Testing</h2>
+      <p>
+        <strong>Testing</strong> adalah proses sistematis untuk memastikan perangkat lunak berfungsi sesuai kebutuhan yang telah dirancang.
+        Tujuannya bukan hanya menemukan kesalahan, tetapi juga menjamin sistem beroperasi dengan aman, stabil, dan efisien sebelum digunakan pengguna.
+      </p>
+    </section>
+
+    <section class="content-card">
+      <h2>2. Tujuan Testing</h2>
+      <ul>
+        <li>Mendeteksi kesalahan sejak tahap awal pengembangan.</li>
+        <li>Menjamin fungsi sistem sesuai spesifikasi.</li>
+        <li>Menilai kinerja, keamanan, dan kualitas keseluruhan sistem.</li>
+        <li>Meminimalkan risiko kegagalan saat penerapan.</li>
+        <li>Meningkatkan kepercayaan pengguna terhadap produk akhir.</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>3. Peran Testing dalam SDLC</h2>
+      <p>
+        Dalam <em>Software Development Life Cycle (SDLC)</em>, testing menjadi langkah penting untuk memverifikasi hasil dari setiap tahap pengembangan.
+        Dengan perencanaan yang matang, kesalahan dapat ditemukan lebih cepat, sehingga proses perbaikan lebih efisien dan kualitas produk tetap terjaga.
+      </p>
+    </section>
+
+    <section class="content-card">
+      <h2>4. Tahapan Proses Testing</h2>
+      <ol>
+        <li><strong>Perencanaan:</strong> Menentukan strategi, ruang lingkup, dan sumber daya pengujian.</li>
+        <li><strong>Perancangan Kasus Uji:</strong> Menyusun skenario uji berdasarkan kebutuhan sistem.</li>
+        <li><strong>Pelaksanaan:</strong> Melakukan uji coba dan mencatat hasil aktual.</li>
+        <li><strong>Evaluasi:</strong> Menganalisis hasil dan mengidentifikasi kesalahan.</li>
+        <li><strong>Perbaikan & Retesting:</strong> Melakukan perbaikan dan menguji ulang hingga hasil optimal.</li>
+      </ol>
+    </section>
+
+    <section class="content-card">
+      <h2>5. Jenis dan Strategi Testing</h2>
+
+      <h3>a. Berdasarkan Tingkat Pengujian</h3>
+      <ul>
+        <li><strong>Unit Testing:</strong> Menguji komponen terkecil seperti fungsi atau modul.</li>
+        <li><strong>Integration Testing:</strong> Memastikan hubungan antar modul berjalan baik.</li>
+        <li><strong>System Testing:</strong> Menguji sistem secara keseluruhan terhadap kebutuhan pengguna.</li>
+        <li><strong>Acceptance Testing:</strong> Pengujian akhir oleh pengguna untuk memastikan kesiapan sistem.</li>
+      </ul>
+
+      <h3>b. Berdasarkan Tujuan Pengujian</h3>
+      <ul>
+        <li><strong>Fungsional Testing:</strong> Memastikan fitur sistem sesuai kebutuhan.</li>
+        <li><strong>Non-Fungsional Testing:</strong> Menguji aspek performa, keamanan, dan kenyamanan penggunaan.</li>
+      </ul>
+
+      <h3>c. Berdasarkan Pendekatan Pengujian</h3>
+      <ul>
+        <li><strong>Black Box Testing:</strong> Fokus pada input dan output tanpa memperhatikan kode internal.</li>
+        <li><strong>White Box Testing:</strong> Menguji logika dan alur eksekusi dalam kode program.</li>
+      </ul>
+
+      <h3>d. Berdasarkan Fokus Domain</h3>
+      <ul>
+        <li><strong>Security Testing:</strong> Menguji keamanan terhadap ancaman dan serangan.</li>
+        <li><strong>Performance Testing:</strong> Mengukur kecepatan dan efisiensi sistem.</li>
+        <li><strong>Usability Testing:</strong> Mengevaluasi kemudahan dan pengalaman pengguna.</li>
+        <li><strong>Compatibility Testing:</strong> Memastikan sistem berjalan baik di berbagai platform.</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>6. Kesimpulan</h2>
+      <p>
+        Strategi testing berperan penting dalam menjaga kualitas perangkat lunak. 
+        Dengan penerapan pengujian yang sistematis dan menyeluruh, pengembang dapat memastikan produk akhir yang stabil, aman, dan siap digunakan secara optimal.
+      </p>
+      <a href="pertemuan-02.html" class="btn">Pertemuan Selanjutnya </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made by Nurul Anugrah</p>
+  </footer>
+</body>
+</html>
+

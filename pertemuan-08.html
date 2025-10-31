@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pertemuan 08 — Pengantar Cypress</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #fdfbfb, #ebedee);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header.site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #a8d8ff, #c9b6ff);
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      color: #fff;
+      flex-wrap: wrap;
+    }
+
+    .back {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: opacity 0.3s ease;
+    }
+
+    .back:hover { opacity: 0.8; }
+
+    .header-text {
+      text-align: right;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .site-title { font-size: 1.6rem; font-weight: 700; margin: 0; }
+    .site-sub { font-size: 1rem; opacity: 0.9; margin-top: 0.3rem; }
+
+    main.container {
+      max-width: 1000px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+
+    .content-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .content-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #62249c;
+      border-left: 5px solid #a8c0ff;
+      padding-left: 10px;
+      font-size: 1.2rem;
+    }
+
+    h3 { color: #5a2a9e; margin-top: 1rem; }
+
+    ul, ol { margin-left: 1.2rem; }
+    ul li, ol li { margin-bottom: 6px; }
+
+    pre {
+      background: #f9f9ff;
+      padding: 1rem;
+      border-radius: 10px;
+      border-left: 4px solid #a8d8ff;
+      overflow-x: auto;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    code {
+      font-family: monospace;
+      background: #eee;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    table, th, td { border: 1px solid #ccc; }
+    th, td { padding: 0.6rem 0.8rem; text-align: left; }
+    th { background: #f0e6fc; color: #62249c; }
+
+    .status-badge {
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .status-badge.pass { background: #4caf50; }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #a8d8ff, #c9b6ff);
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 1.5rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    footer.page-actions {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      header.site-header { flex-direction: column; text-align: center; }
+      .header-text { text-align: center; margin-top: 0.5rem; }
+      footer.page-actions { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html" class="back"></a>
+    <div class="header-text">
+      <h1 class="site-title">Pertemuan 08 — Pengantar Cypress</h1>
+      <p class="site-sub">Automasi pengujian web modern berbasis JavaScript</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="content-card">
+      <h2>1. Definisi Cypress</h2>
+      <p><strong>Cypress</strong> adalah framework pengujian end-to-end berbasis JavaScript untuk menguji aplikasi web langsung di browser. Setiap langkah pengujian dapat dilihat real-time.</p>
+      <p>Cypress berjalan langsung di browser, sehingga lebih cepat dan stabil dibanding Selenium.</p>
+    </section>
+
+    <section class="content-card">
+      <h2>2. Keunggulan Cypress</h2>
+      <ul>
+        <li><strong>Arsitektur modern:</strong> Bekerja langsung di browser, tanpa driver eksternal.</li>
+        <li><strong>Test Runner interaktif:</strong> Visualisasi langkah pengujian.</li>
+        <li><strong>Time Travel:</strong> Bisa melihat kembali langkah pengujian dengan screenshot otomatis.</li>
+        <li><strong>Realtime reload:</strong> Tes otomatis diperbarui saat kode berubah.</li>
+        <li><strong>Integrasi CI/CD mudah:</strong> Mendukung GitHub Actions, Jenkins, GitLab CI.</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>3. Instalasi Cypress via NPM/Yarn</h2>
+      <pre><code>
+# NPM
+npm install cypress --save-dev
+
+# Yarn
+yarn add cypress --dev
+      </code></pre>
+      <p>Setelah instalasi, buka Test Runner:</p>
+      <pre><code>npx cypress open</code></pre>
+    </section>
+
+    <section class="content-card">
+      <h2>4. Struktur Tes di Cypress</h2>
+      <pre><code class="language-javascript">
+// contoh_test.cy.js
+describe('Judul Skenario Pengujian', () => {
+  it('Langkah uji pertama', () => {
+    // kode pengujian di sini
+  })
+})
+      </code></pre>
+      <ul>
+        <li><strong>describe()</strong> → mengelompokkan skenario uji</li>
+        <li><strong>it()</strong> → mendefinisikan satu kasus uji</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>5. Perintah Dasar Cypress</h2>
+      <table>
+        <thead>
+          <tr><th>Perintah</th><th>Deskripsi</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>cy.visit()</code></td><td>Membuka URL</td><td><code>cy.visit('https://www.saucedemo.com/')</code></td></tr>
+          <tr><td><code>cy.get()</code></td><td>Mengambil elemen HTML</td><td><code>cy.get('#user-name')</code></td></tr>
+          <tr><td><code>cy.type()</code></td><td>Mengetik teks ke input</td><td><code>cy.get('#password').type('secret_sauce')</code></td></tr>
+          <tr><td><code>cy.click()</code></td><td>Mengklik elemen</td><td><code>cy.get('#login-button').click()</code></td></tr>
+          <tr><td><code>cy.contains()</code></td><td>Mencari elemen dengan teks tertentu</td><td><code>cy.contains('Products')</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="content-card">
+      <h2>6. Studi Kasus: Login ke SauceDemo.com</h2>
+      <pre><code class="language-javascript">
+// cypress/e2e/login_saucedemo.cy.js
+describe('Testing Login SauceDemo', () => {
+  it('Login berhasil dengan kredensial valid', () => {
+    cy.visit('https://www.saucedemo.com/')
+    cy.get('#user-name').type('standard_user')
+    cy.get('#password').type('secret_sauce')
+    cy.get('#login-button').click()
+    cy.url().should('include', '/inventory')
+    cy.contains('Products').should('be.visible')
+  })
+
+  it('Login gagal dengan password salah', () => {
+    cy.visit('https://www.saucedemo.com/')
+    cy.get('#user-name').type('standard_user')
+    cy.get('#password').type('wrong_password')
+    cy.get('#login-button').click()
+    cy.get('[data-test="error"]').should('contain', 'Epic sadface')
+  })
+})
+      </code></pre>
+    </section>
+
+    <section class="content-card">
+      <h2>7. Test Scenario & Test Case — SauceDemo.com</h2>
+      <ul>
+        <li><strong>Scenario:</strong> Memverifikasi proses login</li>
+        <li><strong>Precondition:</strong> Browser terbuka, halaman login aktif</li>
+        <li><strong>Expected Result:</strong> Login berhasil dengan valid, gagal jika salah</li>
+      </ul>
+
+      <table>
+        <thead>
+          <tr>
+            <th>No</th><th>Test Case ID</th><th>Langkah Uji</th><th>Data Uji</th><th>Hasil Diharapkan</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>TC-CYP-001</td><td>Buka halaman SauceDemo</td><td>-</td><td>Halaman login tampil</td><td><span class="status-badge pass">Passed</span></td></tr>
+          <tr><td>2</td><td>TC-CYP-002</td><td>Masukkan username & password valid</td><td>Valid</td><td>Login berhasil</td><td><span class="status-badge pass">Passed</span></td></tr>
+          <tr><td>3</td><td>TC-CYP-003</td><td>Masukkan username valid & password salah</td><td>Password salah</td><td>Pesan error muncul</td><td><span class="status-badge pass">Passed</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="content-card">
+      <h2>8. Kesimpulan</h2>
+      <p>Cypress menawarkan pengujian otomatis web cepat, stabil, dan interaktif. Dengan visual test runner dan integrasi langsung di browser, Cypress ideal untuk aplikasi JavaScript modern.</p>
+      <p>Contoh login di SauceDemo memperlihatkan kemudahan menggunakan <code>cy.get()</code>, <code>cy.type()</code>, dan <code>cy.click()</code>.</p>
+
+      <footer class="page-actions">
+        <a href="pertemuan-07.html" class="btn">Kembali</a>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
+

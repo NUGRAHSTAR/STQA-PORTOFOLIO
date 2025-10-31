@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pertemuan 05 — Pengantar Unit Testing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #fdfbfb, #ebedee);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header.site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #a88beb, #f8ceec);
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      color: #fff;
+    }
+
+    .back {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: opacity 0.3s ease;
+    }
+
+    .back:hover {
+      opacity: 0.8;
+    }
+
+    .header-text {
+      text-align: right;
+    }
+
+    .site-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .site-sub {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-top: 0.3rem;
+    }
+
+    main.container {
+      max-width: 1000px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+
+    .content-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .content-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    .content-card:nth-child(2n) {
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      color: #222;
+    }
+
+    h2 {
+      color: #62249c;
+      border-left: 5px solid #a8c0ff;
+      padding-left: 10px;
+      font-size: 1.2rem;
+    }
+
+    h3 {
+      color: #5a2a9e;
+      margin-top: 1rem;
+    }
+
+    ul, ol {
+      margin-left: 1.2rem;
+    }
+
+    ul li, ol li {
+      margin-bottom: 6px;
+    }
+
+    pre {
+      background: #f4f4f4;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: monospace;
+      background: #eee;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #a8c0ff, #c2e9fb);
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 1.5rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    footer.page-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      gap: 2rem;
+    }
+
+    footer.site-footer {
+      text-align: center;
+      margin: 3rem 0 1.5rem;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      header.site-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+      }
+
+      .header-text {
+        text-align: center;
+      }
+
+      footer.page-actions {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html" class="back"></a>
+    <div class="header-text">
+      <h1 class="site-title">Pertemuan 05 — Pengantar Unit Testing</h1>
+      <p class="site-sub">Menguji komponen kecil untuk menjamin kualitas besar</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="content-card">
+      <h2>1. Definisi Unit Testing</h2>
+      <p>
+        <strong>Unit Testing</strong> adalah proses pengujian terhadap bagian terkecil dari kode program,
+        biasanya berupa fungsi, metode, atau modul, untuk memastikan bahwa setiap unit bekerja dengan benar
+        sesuai dengan desain dan kebutuhan yang ditetapkan.
+      </p>
+      <p>
+        Tujuan utama unit testing adalah mendeteksi kesalahan sejak dini dalam tahap pengembangan sebelum kode digabungkan
+        ke dalam sistem yang lebih besar.
+      </p>
+    </section>
+
+    <section class="content-card">
+      <h2>2. Keunggulan Unit Testing</h2>
+      <ul>
+        <li><strong>Deteksi dini bug:</strong> Kesalahan ditemukan lebih cepat sebelum menjadi masalah besar.</li>
+        <li><strong>Mempermudah debugging:</strong> Unit testing membantu mengisolasi area yang menyebabkan error.</li>
+        <li><strong>Meningkatkan kualitas kode:</strong> Pengembang terdorong untuk menulis kode yang modular dan mudah diuji.</li>
+        <li><strong>Mendukung perubahan (refactoring):</strong> Pengujian otomatis memastikan fungsi lama tetap berjalan saat kode diperbarui.</li>
+        <li><strong>Meningkatkan kepercayaan terhadap sistem:</strong> Setiap bagian telah diverifikasi secara individual sebelum digabungkan.</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>3. Framework & Tools untuk Unit Testing</h2>
+      <p>Berbagai bahasa pemrograman memiliki framework yang memudahkan proses unit testing. Berikut adalah beberapa yang populer:</p>
+      <ul>
+        <li><strong>Java → JUnit:</strong> Framework paling umum di Java, mendukung automasi dan integrasi CI/CD.</li>
+        <li><strong>Python → Pytest:</strong> Framework sederhana dan fleksibel dengan dukungan fixture & plugin.</li>
+        <li><strong>JavaScript → Jest:</strong> Framework modern untuk aplikasi Node.js dan React.</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>4. Pola Arrange – Act – Assert (AAA)</h2>
+      <p>
+        Struktur paling umum dalam menulis unit test adalah pola <strong>AAA</strong>:
+      </p>
+      <ul>
+        <li><strong>Arrange:</strong> Menyiapkan kondisi awal dan data yang dibutuhkan.</li>
+        <li><strong>Act:</strong> Menjalankan fungsi atau kode yang diuji.</li>
+        <li><strong>Assert:</strong> Memverifikasi hasil aktual dengan hasil yang diharapkan.</li>
+      </ul>
+
+      <pre><code class="language-python">
+# Contoh pola AAA dalam Pytest
+def test_penjumlahan():
+    # Arrange
+    a = 5
+    b = 3
+
+    # Act
+    hasil = a + b
+
+    # Assert
+    assert hasil == 8
+      </code></pre>
+    </section>
+
+    <section class="content-card">
+      <h2>5. Assertions</h2>
+      <p>
+        <strong>Assertion</strong> digunakan untuk memverifikasi hasil aktual dengan hasil yang diharapkan.
+        Jika pernyataan salah, maka pengujian gagal.
+      </p>
+      <ul>
+        <li><code>assert hasil == nilai_ekspektasi</code> → memeriksa kesamaan nilai.</li>
+        <li><code>assert x in daftar</code> → memastikan elemen ada dalam koleksi.</li>
+        <li><code>assert isinstance(obj, ClassName)</code> → memastikan tipe data benar.</li>
+        <li><code>assert not kondisi</code> → memastikan kondisi bernilai salah.</li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <h2>6. Studi Kasus: Unit Test Aplikasi BMI</h2>
+      <p>Berikut contoh implementasi sederhana menggunakan <strong>Python</strong> dan <strong>Pytest</strong>:</p>
+
+      <pre><code class="language-python">
+# bmi.py
+def hitung_bmi(berat, tinggi):
+    if tinggi <= 0:
+        raise ValueError("Tinggi harus lebih dari 0")
+    bmi = berat / ((tinggi / 100) ** 2)
+    return round(bmi, 2)
+      </code></pre>
+
+      <pre><code class="language-python">
+# test_bmi.py
+from bmi import hitung_bmi
+
+def test_bmi_normal():
+    assert hitung_bmi(60, 165) == 22.04
+
+def test_bmi_invalid_tinggi():
+    try:
+        hitung_bmi(60, 0)
+    except ValueError as e:
+        assert str(e) == "Tinggi harus lebih dari 0"
+      </code></pre>
+    </section>
+
+    <section class="content-card">
+      <h2>7. Kesimpulan</h2>
+      <p>
+        Unit Testing memastikan bahwa setiap bagian kecil dari sistem berfungsi dengan benar.
+        Dengan framework seperti Pytest, JUnit, atau Jest, pengujian dapat dilakukan otomatis, cepat, dan efisien.
+        Pola <strong>Arrange–Act–Assert</strong> membantu menjaga struktur pengujian tetap jelas dan mudah dipelihara.
+      </p>
+
+      <footer class="page-actions">
+        <a href="pertemuan-04.html" class="btn">Kembali</a>
+        <a href="pertemuan-06.html" class="btn">Pertemuan Selanjutnya</a>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made by Nurul Anugrah</p>
+  </footer>
+</body>
+</html>
+
